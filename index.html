@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="Easy money swap checker. Australian dollar, Japanese yen and US dollar. See who gives you the most: banks or Wise.">
+<meta name="description" content="Easy money swap checker. AUD, JPY and USD, plus Bitcoin, Ethereum, Tether and USDC. See who gives you the most: banks, Wise or crypto exchanges.">
 <title>Money Glow</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -22,8 +22,15 @@
   <header class="top">
     <p class="eyebrow">Money swap checker · AUD · JPY · USD</p>
     <h1 class="logo">Swap money.<em>Keep more.</em></h1>
-    <p class="tag">See who gives you the most. Banks or the small companies.</p>
+    <p class="tag">See who gives you the most. Banks, money apps and crypto exchanges.</p>
   </header>
+
+  <nav class="tabs" role="tablist" aria-label="Choose what to check">
+    <button class="tab" type="button" role="tab" data-tab="money" aria-selected="true">Money</button>
+    <button class="tab" type="button" role="tab" data-tab="crypto" aria-selected="false">Crypto</button>
+  </nav>
+
+  <div id="tab-money">
 
   <!-- STEP 1 -->
   <section class="card" aria-labelledby="h1">
@@ -89,15 +96,76 @@
     <button class="refresh" id="refresh" type="button">Check again</button>
   </section>
 
+  </div>
+
+  <div id="tab-crypto" hidden>
+
+  <section class="card" aria-labelledby="c1">
+    <h2 id="c1"><span class="num">1</span> I live in</h2>
+    <div class="coins" id="cPlaces" role="radiogroup" aria-label="Where I live"></div>
+  </section>
+
+  <section class="card" aria-labelledby="c2">
+    <h2 id="c2"><span class="num">2</span> I want to buy</h2>
+    <div class="coins four" id="cCoins" role="radiogroup" aria-label="Coin I want"></div>
+  </section>
+
+  <section class="card" aria-labelledby="c3">
+    <h2 id="c3"><span class="num">3</span> I will spend</h2>
+    <div class="amountBox">
+      <span class="sym" id="cSym">A$</span>
+      <input id="cAmount" type="text" inputmode="decimal" autocomplete="off" aria-label="Amount to spend">
+    </div>
+    <input id="cSlider" class="slider" type="range" min="0" max="16" step="1" aria-label="Slide to pick an amount">
+    <div class="quick" id="cQuick"></div>
+  </section>
+
+  <section class="card answer" aria-live="polite" aria-labelledby="cA">
+    <h2 id="cA" class="sr">Answer</h2>
+    <p class="best-label">Best pick in <span id="cWhere">Australia</span></p>
+    <p class="best-name" id="cBestName">…</p>
+    <p class="best-get">You get <strong id="cBestGet">…</strong></p>
+    <p class="fiatline" id="cBestFiat"></p>
+    <p class="save" id="cSave"></p>
+    <p class="tipbig" id="cTip"></p>
+    <div class="btns">
+      <a class="go" id="cGo" href="#" target="_blank" rel="noopener sponsored">Go ↗</a>
+      <button class="talk" id="cTalk" type="button">Read it to me</button>
+    </div>
+    <p class="disc">Some links are partner links. silverfoxes may earn a small fee. It costs you nothing extra.</p>
+  </section>
+
+  <section class="card" aria-labelledby="cB">
+    <h2 id="cB">Big and small exchanges</h2>
+    <p class="hint">Longer bar = more coin for you. Bars are zoomed in so small gaps show.</p>
+    <ol class="bars" id="cBars"></ol>
+  </section>
+
+  <section class="card" aria-labelledby="cP">
+    <h2 id="cP">Coin prices now</h2>
+    <p class="hint">Fair price, with nothing taken.</p>
+    <div class="rates four" id="cPrices"></div>
+    <p class="status" id="cStatus">Getting today's prices…</p>
+    <button class="refresh" id="cRefresh" type="button">Check again</button>
+  </section>
+
+  <section class="card warn">
+    <p><strong>Please be careful.</strong> Crypto prices can go up or down a lot in one day. Only spend money you can afford to lose. Tether and USD Coin try to stay at one US dollar, but that is not guaranteed.</p>
+  </section>
+
+  </div>
+
   <footer class="foot">
     <p><strong>Good to know.</strong> Bank and company numbers are best guesses from public price checks. Always check the final number in your app before you send money.</p>
     <p>Made by <a href="https://silverfoxes.io">silverfoxes</a>. Not financial advice.</p>
-    <p>Fair prices come from open.er-api.com, or frankfurter.app as backup.</p>
+    <p>Money prices come from open.er-api.com, or frankfurter.app as backup. Coin prices come from CoinGecko, or Coinbase as backup.</p>
   </footer>
 
 </main>
 
-<script src="providers.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="providers.js?v=4"></script>
+<script src="app.js?v=4"></script>
+<script src="exchanges.js?v=4"></script>
+<script src="crypto.js?v=4"></script>
 </body>
 </html>
