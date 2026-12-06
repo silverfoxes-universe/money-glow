@@ -213,6 +213,8 @@
     // answer
     $("bestName").textContent = best.p.name;
     $("bestGet").textContent = fmt(best.v, to);
+    $("go").href = best.p.aff || best.p.url;
+    $("go").textContent = "Go to " + best.p.name + " ↗";
     const gap = best.v - worst.v;
     $("saveLine").innerHTML = state.amount > 0
       ? `That is <b>${esc(fmt(gap, to))}</b> more than ${esc(worst.p.name)}.`
@@ -237,6 +239,7 @@
         <div class="row"><span>${esc(p.name)}<span class="tagpill k-${p.kind}">${p.kind === "bank" ? "bank" : "small company"}</span></span>
           <span class="money">${esc(fmt(v, to))}</span></div>
         <div class="track"><div class="fill k-${p.kind}" style="width:${bw(v).toFixed(1)}%"></div></div>
+        ${p.kind === "small" ? `<a class="link" href="${esc(p.aff || p.url)}" target="_blank" rel="noopener sponsored">Go to ${esc(p.name)} ↗</a>` : ""}
       </li>`).join("");
 
     // rate tiles

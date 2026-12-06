@@ -3,28 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1a0533">
+<meta name="theme-color" content="#000000">
 <meta name="description" content="Easy money swap checker. Australian dollar, Japanese yen and US dollar. See who gives you the most: banks or Wise.">
 <title>Money Glow</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Audiowide&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="sky" aria-hidden="true">
-  <div class="sun"></div>
-  <div class="grid"></div>
-</div>
-
 <main class="wrap">
 
+  <div class="brand"><a href="https://silverfoxes.io">silverfoxes</a><span>Money Glow</span></div>
+
   <header class="top">
-    <h1 class="logo">Money Glow</h1>
-    <p class="tag">Who gives you the most money?</p>
+    <p class="eyebrow">Money swap checker · AUD · JPY · USD</p>
+    <h1 class="logo">Swap money.<em>Keep more.</em></h1>
+    <p class="tag">See who gives you the most. Banks or the small companies.</p>
   </header>
 
   <!-- STEP 1 -->
@@ -34,7 +32,7 @@
   </section>
 
   <div class="swapRow">
-    <button class="swap" id="swap" type="button" aria-label="Swap the two moneys">⇅ Swap</button>
+    <button class="swap" id="swap" type="button" aria-label="Swap the two moneys">⇅&nbsp; Swap</button>
   </div>
 
   <!-- STEP 2 -->
@@ -61,7 +59,11 @@
     <p class="best-name" id="bestName">Wise</p>
     <p class="best-get">You get <strong id="bestGet">…</strong></p>
     <p class="save" id="saveLine"></p>
-    <button class="talk" id="talk" type="button">🔊 Read it to me</button>
+    <div class="btns">
+      <a class="go" id="go" href="https://wise.com/au/" target="_blank" rel="noopener sponsored">Go to Wise ↗</a>
+      <button class="talk" id="talk" type="button">Read it to me</button>
+    </div>
+    <p class="disc">Some links are partner links. silverfoxes may earn a small fee. It costs you nothing extra.</p>
   </section>
 
   <!-- MY BANK -->
@@ -84,11 +86,12 @@
     <p class="hint">This is the real price, with nothing taken.</p>
     <div class="rates" id="rates"></div>
     <p class="status" id="status">Getting today's prices…</p>
-    <button class="refresh" id="refresh" type="button">↻ Check again</button>
+    <button class="refresh" id="refresh" type="button">Check again</button>
   </section>
 
   <footer class="foot">
     <p><strong>Good to know.</strong> Bank and company numbers are best guesses from public price checks. Always check the final number in your app before you send money.</p>
+    <p>Made by <a href="https://silverfoxes.io">silverfoxes</a>. Not financial advice.</p>
     <p>Fair prices come from open.er-api.com, or frankfurter.app as backup.</p>
   </footer>
 
