@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a0533">
+<meta name="description" content="Easy money swap checker. Australian dollar, Japanese yen and US dollar. See who gives you the most: banks or Wise.">
+<title>Money Glow</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Audiowide&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sky" aria-hidden="true">
+  <div class="sun"></div>
+  <div class="grid"></div>
+</div>
+
+<main class="wrap">
+
+  <header class="top">
+    <h1 class="logo">Money Glow</h1>
+    <p class="tag">Who gives you the most money?</p>
+  </header>
+
+  <!-- STEP 1 -->
+  <section class="card" aria-labelledby="h1">
+    <h2 id="h1"><span class="num">1</span> I have</h2>
+    <div class="coins" id="fromCoins" role="radiogroup" aria-label="Money I have"></div>
+  </section>
+
+  <div class="swapRow">
+    <button class="swap" id="swap" type="button" aria-label="Swap the two moneys">⇅ Swap</button>
+  </div>
+
+  <!-- STEP 2 -->
+  <section class="card" aria-labelledby="h2">
+    <h2 id="h2"><span class="num">2</span> I want</h2>
+    <div class="coins" id="toCoins" role="radiogroup" aria-label="Money I want"></div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="card" aria-labelledby="h3">
+    <h2 id="h3"><span class="num">3</span> How much?</h2>
+    <div class="amountBox">
+      <span class="sym" id="fromSym">A$</span>
+      <input id="amount" type="text" inputmode="decimal" autocomplete="off" aria-label="Amount of money">
+    </div>
+    <input id="slider" class="slider" type="range" min="0" max="16" step="1" aria-label="Slide to pick an amount">
+    <div class="quick" id="quick"></div>
+  </section>
+
+  <!-- ANSWER -->
+  <section class="card answer" aria-live="polite" aria-labelledby="hA">
+    <h2 id="hA" class="sr">Answer</h2>
+    <p class="best-label">Best pick</p>
+    <p class="best-name" id="bestName">Wise</p>
+    <p class="best-get">You get <strong id="bestGet">…</strong></p>
+    <p class="save" id="saveLine"></p>
+    <button class="talk" id="talk" type="button">🔊 Read it to me</button>
+  </section>
+
+  <!-- MY BANK -->
+  <section class="card" aria-labelledby="hB">
+    <h2 id="hB"><span class="num">4</span> My bank is</h2>
+    <div class="banks" id="banks" role="radiogroup" aria-label="My bank"></div>
+    <div class="vs" id="vs"></div>
+  </section>
+
+  <!-- ALL BARS -->
+  <section class="card" aria-labelledby="hC">
+    <h2 id="hC">Everyone, best to worst</h2>
+    <p class="hint">Longer bar = more money for you. Bars are zoomed in so small gaps show.</p>
+    <ol class="bars" id="bars"></ol>
+  </section>
+
+  <!-- RATES TODAY -->
+  <section class="card" aria-labelledby="hD">
+    <h2 id="hD">Fair price today</h2>
+    <p class="hint">This is the real price, with nothing taken.</p>
+    <div class="rates" id="rates"></div>
+    <p class="status" id="status">Getting today's prices…</p>
+    <button class="refresh" id="refresh" type="button">↻ Check again</button>
+  </section>
+
+  <footer class="foot">
+    <p><strong>Good to know.</strong> Bank and company numbers are best guesses from public price checks. Always check the final number in your app before you send money.</p>
+    <p>Fair prices come from open.er-api.com, or frankfurter.app as backup.</p>
+  </footer>
+
+</main>
+
+<script src="providers.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
